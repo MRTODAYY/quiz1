@@ -16,53 +16,48 @@ Spring Boot 4 + MyBatis + MySQL 的练手项目。
 ```
 src/main/java/com/example/quiz
 ├── QuizApplication.java
-├── mapper/UserMapper.java     @Mapper，findAll()
-└── model/User.java            实体（Lombok @Data）
+├── controller/
+│   ├── HelloController.java    /hello  /simpleParam  /simpleUser
+│   └── UserController.java     /register
+├── mapper/UserMapper.java      @Mapper：list() / saveUser()
+└── model/
+    ├── User.java               对应 user 表
+    ├── SimpleUser.java         参数绑定示例
+    └── Result.java             统一返回体 {code, msg, data}
 
 src/test/java/com/example/quiz
-├── QuizApplicationTests.java  上下文冒烟测试
-└── mapper/UserMapperTest.java findAll() 集成测试
+└── QuizApplicationTests.java   testSaveUser 集成测试
 ```
 
 ## 数据库
 
-库 `myusers`，表：
+库 `myusers`，表结构对应 `User` 实体：
 
 ```sql
 CREATE TABLE `user` (
-  `id`    BIGINT       NOT NULL AUTO_INCREMENT,
-  `name`  VARCHAR(64)  DEFAULT NULL,
-  `age`   INT          DEFAULT NULL,
-  `email` VARCHAR(128) DEFAULT NULL,
+  `id`           BIGINT       NOT NULL AUTO_INCREMENT,
+  `userName`     VARCHAR(64)  DEFAULT NULL,
+  `userPassword` VARCHAR(128) DEFAULT NULL,
+  `isDelete`     TINYINT      DEFAULT 0,
+  `userRole`     TINYINT      DEFAULT 0,
+  `createTime`   DATETIME     DEFAULT NULL,
+  `updateTime`   DATETIME     DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-INSERT INTO `user` (`name`, `age`, `email`) VALUES
-('Jone', 18, 'test1@baomidou.com'),
-('Jack', 20, 'test2@baomidou.com');
 ```
 
 ## 配置
 
-`application.yml` 只放占位符，凭据不进仓库：
+`src/main/resources/application.yml`：
 
 ```yaml
 spring:
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/myusers}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:}
-```
-
-本地把密码写进 `src/main/resources/application-local.yml`（已被 `.gitignore` 排除，profile 会自动激活）：
-
-```yaml
-spring:
-  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/myusers
+    username: root
     password: 你的密码
 ```
-
-或者直接用环境变量 `DB_URL` / `DB_USERNAME` / `DB_PASSWORD` 覆盖。
 
 ## 运行与测试
 

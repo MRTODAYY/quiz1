@@ -32,9 +32,3 @@ build/
 ### VS Code ###
 .vscode/
 
-### 本地私密配置（含数据库密码，不进仓库） ###
-application-local.yml
-application-local.properties
-.env
-*.log
-logs/
