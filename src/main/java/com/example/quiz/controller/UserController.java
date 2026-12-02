@@ -1,0 +1,69 @@
+package com.example.quiz.controller;
+
+import com.example.quiz.model.Result;
+import com.example.quiz.model.User;
+import com.example.quiz.mapper.UserMapper;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.util.DigestUtils;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Date;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+@RestController
+public class UserController {
+
+    @Autowired
+    private UserMapper userMapper;
+
+    //注册接口
+    @RequestMapping("/register")
+    public Result addUser(String username, String password, String checkpassword) {
+        // 1.判空
+        if (StringUtils.isAnyBlank(username, password, checkpassword)) {
+            return Result.error("用户名或密码不能为空");
+        }
+        // 2.两次密码是否一致
+        if (!password.equals(checkpassword)) {
+            return Result.error("两次输入的密码不一致");
+        }
+        // 3.用户名正则：只能字母数字
+        String regex = "^[a-zA-Z0-9]+$";
+        Pattern pattern = Pattern.compile(regex);
+        Matcher matcher = pattern.matcher(username);
+        if (!matcher.matches()) {
+            return Result.error("用户名包含特殊字符");
+        }
+
+        // ========== 新增：校验用户名是否已经存在 ==========
+//        User existUser = userMapper.selectByUserName(username);
+//        if (existUser != null) {
+//            return Result.error("该用户名已被注册");
+//        }
+
+        // 4.MD5加盐加密
+        final String SALT = "com.quiz";
+        String encryptedPassword = DigestUtils.md5DigestAsHex((SALT + password).getBytes());
+
+        // 封装user对象
+        User user = new User();
+        user.setUserName(username);
+        user.setUserPassword(encryptedPassword);
+        user.setUserRole(0); //普通用户
+        user.setIsDelete(0);
+        Date now = new Date();
+        user.setCreateTime(now);
+        user.setUpdateTime(now);
+
+        // 插入数据库
+        int result = userMapper.saveUser(user);
+        if (result > 0) {
+            return Result.success("新增用户成功");
+        } else {
+            return Result.error("注册用户失败");
+        }
+    }
+}
