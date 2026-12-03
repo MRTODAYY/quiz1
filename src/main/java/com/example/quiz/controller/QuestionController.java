@@ -1,0 +1,25 @@
+package com.example.quiz.controller;
+
+import com.example.quiz.model.QSBean;
+import com.example.quiz.model.Result;
+import com.example.quiz.service.QuestionService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class QuestionController {
+
+    @Autowired
+    private QuestionService questionService;
+
+    @PostMapping("/addQuestion")
+    public Result addQuestion(QSBean question) {
+        int result = questionService.insertQuestion(question);
+        if (result > 0) {
+            return Result.success("插入新问题成功");
+        } else {
+            return Result.error("插入失败");
+        }
+    }
+}

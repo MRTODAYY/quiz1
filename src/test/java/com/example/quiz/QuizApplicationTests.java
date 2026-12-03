@@ -1,6 +1,8 @@
 package com.example.quiz;
 
+import com.example.quiz.mapper.QuestionMapper;
 import com.example.quiz.mapper.UserMapper;
+import com.example.quiz.model.Question;
 import com.example.quiz.model.User;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,6 +16,9 @@ class QuizApplicationTests {
 
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private QuestionMapper questionMapper;
 
     @Test
     public void testSaveUser(){
@@ -54,5 +59,35 @@ class QuizApplicationTests {
         int result = userMapper.deleteByUsername(username);
         System.out.println(result);
     }
+
+    @Test
+    public void testInsertQuestion(){
+        Question question = new Question();
+        question.setQuestionText("What is the capital of France2?");
+
+        question.setAnswer1Text("Paris");
+        question.setAnswer1Correct(true);
+
+        question.setAnswer2Text("London");
+        question.setAnswer2Correct(false);
+
+        question.setAnswer3Text("Berlin");
+        question.setAnswer3Correct(false);
+
+        question.setAnswer4Text("Madrid");
+        question.setAnswer4Correct(false);
+
+        question.setIsDelete(0);
+        question.setCreateTime(new Date());
+        question.setUpdateTime(new Date());
+
+        // 执行插入操作
+        int result = questionMapper.insertQuestion(question);
+        System.out.println(result);
+        System.out.println(question.getId());
+    }
+
+
+
 
 }

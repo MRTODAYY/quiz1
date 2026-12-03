@@ -1,0 +1,51 @@
+package com.example.quiz.service.impl;
+
+import com.example.quiz.mapper.QuestionMapper;
+import com.example.quiz.model.QSBean;
+import com.example.quiz.model.Question;
+import com.example.quiz.service.QuestionService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Date;
+import java.util.List;
+
+@Service
+public class QuestionServiceImpl implements QuestionService {
+
+    @Autowired
+    private QuestionMapper questionMapper;
+
+    /**
+     * 把 QSBean（前端提交的题目表单）转成 Question 实体，再插入数据库
+     * answer 只接受 a / b / c / d，对应哪一个选项正确
+     */
+    @Override
+    public int insertQuestion(QSBean qsBean) {
+        String ans = qsBean.getAnswer();
+        if (ans == null || !List.of("a", "b", "c", "d").contains(ans.toLowerCase())) {
+            throw new IllegalArgumentException("Answer must be one of: a, b, c, or d");
+        }
+
+        Question q = new Question();
+        q.setQuestionText(qsBean.getQuestion());
+
+        q.setAnswer1Text(qsBean.getOptiona());
+        q.setAnswer1Correct("a".equalsIgnoreCase(ans));
+
+        q.setAnswer2Text(qsBean.getOptionb());
+        q.setAnswer2Correct("b".equalsIgnoreCase(ans));
+
+        q.setAnswer3Text(qsBean.getOptionc());
+        q.setAnswer3Correct("c".equalsIgnoreCase(ans));
+
+        q.setAnswer4Text(qsBean.getOptiond());
+        q.setAnswer4Correct("d".equalsIgnoreCase(ans));
+
+        q.setIsDelete(0);
+        q.setCreateTime(new Date());
+        q.setUpdateTime(new Date());
+
+        return questionMapper.insertQuestion(q);
+    }
+}
