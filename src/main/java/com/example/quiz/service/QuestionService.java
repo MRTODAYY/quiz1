@@ -1,9 +1,9 @@
 package com.example.quiz.service;
 
-import com.example.quiz.model.QSBean;
-import com.example.quiz.model.QSBeanOut;
-import com.example.quiz.model.QSBeanOutManage;
-import com.example.quiz.model.QSBeanPage;
+import com.example.quiz.model.quesrion.QSBean;
+import com.example.quiz.model.quesrion.QSBeanOut;
+import com.example.quiz.model.quesrion.QSBeanOutManage;
+import com.example.quiz.model.quesrion.QSBeanPage;
 
 import java.util.List;
 

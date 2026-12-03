@@ -1,4 +1,4 @@
-package com.example.quiz.model;
+package com.example.quiz.model.quesrion;
 
 public class QSBean {
     private String question;

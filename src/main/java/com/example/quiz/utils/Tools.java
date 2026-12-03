@@ -1,9 +1,9 @@
 package com.example.quiz.utils;
 
-import com.example.quiz.model.AnsBean;
-import com.example.quiz.model.QSBeanOut;
-import com.example.quiz.model.QSBeanOutManage;
-import com.example.quiz.model.Question;
+import com.example.quiz.model.quesrion.AnsBean;
+import com.example.quiz.model.quesrion.QSBeanOut;
+import com.example.quiz.model.quesrion.QSBeanOutManage;
+import com.example.quiz.model.quesrion.Question;
 
 import java.util.ArrayList;
 import java.util.List;

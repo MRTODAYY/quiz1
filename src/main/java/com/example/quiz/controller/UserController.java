@@ -1,22 +1,16 @@
 package com.example.quiz.controller;
 
-import com.example.quiz.model.PageBean;
-import com.example.quiz.model.Result;
-import com.example.quiz.model.User;
-import com.example.quiz.mapper.UserMapper;
+import com.example.quiz.model.User.PageBean;
+import com.example.quiz.model.quesrion.Result;
+import com.example.quiz.model.User.User;
 import com.example.quiz.service.UserService;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.Date;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 @RestController
 public class UserController {

@@ -1,11 +1,11 @@
 package com.example.quiz.service.impl;
 
 import com.example.quiz.mapper.QuestionMapper;
-import com.example.quiz.model.QSBean;
-import com.example.quiz.model.QSBeanOut;
-import com.example.quiz.model.QSBeanOutManage;
-import com.example.quiz.model.QSBeanPage;
-import com.example.quiz.model.Question;
+import com.example.quiz.model.quesrion.QSBean;
+import com.example.quiz.model.quesrion.QSBeanOut;
+import com.example.quiz.model.quesrion.QSBeanOutManage;
+import com.example.quiz.model.quesrion.QSBeanPage;
+import com.example.quiz.model.quesrion.Question;
 import com.example.quiz.service.QuestionService;
 import com.example.quiz.utils.Tools;
 import org.springframework.beans.factory.annotation.Autowired;

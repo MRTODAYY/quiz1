@@ -1,4 +1,4 @@
-package com.example.quiz.model;
+package com.example.quiz.model.User;
 import java.util.Date;
 
 public class User {

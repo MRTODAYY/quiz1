@@ -1,7 +1,6 @@
 package com.example.quiz.mapper;
 
-import com.example.quiz.model.Question;
-import com.example.quiz.model.User;
+import com.example.quiz.model.User.User;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;
@@ -42,7 +41,7 @@ public interface UserMapper {
     //hard delete：按 id 物理删除，数据行直接从表里消失
     @Delete("DELETE FROM `user` WHERE id = #{id}")
     public int hardDeleteById(@Param("id") Long id);
-    
+
     //hard delete：按用户名物理删除
     @Delete("DELETE FROM `user` WHERE userName = #{username}")
     public int hardDeleteByUsername(@Param("username") String username);

@@ -1,7 +1,7 @@
 package com.example.quiz.controller;
 
-import com.example.quiz.model.Result;
-import com.example.quiz.model.SimpleUser;
+import com.example.quiz.model.quesrion.Result;
+import com.example.quiz.model.quesrion.SimpleUser;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
