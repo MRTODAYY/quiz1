@@ -21,11 +21,9 @@ public class QuestionServiceImpl implements QuestionService {
     private QuestionMapper questionMapper;
 
     /**
-     * 把 QSBean（前端提交的题目表单）转成 Question 实体，再插入数据库
-     * answer 只接受 a / b / c / d，对应哪一个选项正确
+     * 校验答案选项并把 QSBean 映射为 Question 实体（新增与更新复用）
      */
-    @Override
-    public int insertQuestion(QSBean qsBean) {
+    private Question buildQuestionFromBean(QSBean qsBean) {
         String ans = qsBean.getAnswer();
         if (ans == null || !List.of("a", "b", "c", "d").contains(ans.toLowerCase())) {
             throw new IllegalArgumentException("Answer must be one of: a, b, c, or d");
@@ -45,12 +43,33 @@ public class QuestionServiceImpl implements QuestionService {
 
         q.setAnswer4Text(qsBean.getOptiond());
         q.setAnswer4Correct("d".equalsIgnoreCase(ans));
+        return q;
+    }
 
+    /**
+     * 把 QSBean（前端提交的题目表单）转成 Question 实体，再插入数据库
+     * answer 只接受 a / b / c / d，对应哪一个选项正确
+     */
+    @Override
+    public int insertQuestion(QSBean qsBean) {
+        Question q = buildQuestionFromBean(qsBean);
         q.setIsDelete(0);
-        q.setCreateTime(new Date());
-        q.setUpdateTime(new Date());
+        Date now = new Date();
+        q.setCreateTime(now);
+        q.setUpdateTime(now);
 
         return questionMapper.insertQuestion(q);
+    }
+
+    /**
+     * 更新未删除的题目内容与正确答案
+     */
+    @Override
+    public boolean updateQuestion(QSBean qsBean) {
+        Question q = buildQuestionFromBean(qsBean);
+        q.setId(qsBean.getId());
+        q.setUpdateTime(new Date());
+        return questionMapper.updateQuestion(q) > 0;
     }
 
     /**

@@ -1,12 +1,21 @@
 package com.example.quiz.model.question;
 
 public class QSBean {
+    private Integer id;
     private String question;
     private String optiona;
     private String optionb;
     private String optionc;
     private String optiond;
     private String answer;
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
     public String getQuestion() {
         return question;

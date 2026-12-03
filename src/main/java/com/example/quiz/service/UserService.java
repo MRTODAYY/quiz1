@@ -11,6 +11,9 @@ public interface UserService {
     //add user to mysql
     public Result saveUser(String username, String password, String checkpassword);
 
+    //update user in mysql
+    Result updateUser(Long id, String username, String password, String checkpassword, Integer userRole);
+
     //delete user by id;
     public boolean deleteUserById(Long id);
 

@@ -51,8 +51,20 @@ public interface UserMapper {
     @Select("SELECT * FROM user WHERE isDelete=0 limit #{start},#{pageSize}")
     public List<User> page(Integer start, Integer pageSize);
 
-    @Select("SELECT * FROM user WHERE username LIKE CONCAT('%', #{keyword}, '%') AND isDelete=0")
+    @Select("SELECT * FROM user WHERE userName LIKE CONCAT('%', #{keyword}, '%') AND isDelete=0")
     List<User> findByName(String keyword);
+
+    @Select("SELECT COUNT(*) FROM `user` WHERE userName = #{username} AND id != #{id} AND isDelete = 0")
+    int existsByNameExcludeId(@Param("username") String username, @Param("id") Long id);
+
+    @Update("<script>" +
+            "UPDATE user SET userName = #{userName}" +
+            "<if test='userPassword != null'>, userPassword = #{userPassword}</if>" +
+            "<if test='userRole != null'>, userRole = #{userRole}</if>" +
+            ", updateTime = #{updateTime} " +
+            "WHERE id = #{id} AND isDelete = 0" +
+            "</script>")
+    int updateUser(User user);
 }
 
 

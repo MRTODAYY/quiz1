@@ -8,6 +8,7 @@ import java.util.List;
  */
 public class QSBeanOutManage {
 
+    private Integer id;
     private String questionText;
     private List<String> options;
     private String answer;
@@ -19,6 +20,21 @@ public class QSBeanOutManage {
         this.questionText = questionText;
         this.options = options;
         this.answer = answer;
+    }
+
+    public QSBeanOutManage(Integer id, String questionText, List<String> options, String answer) {
+        this.id = id;
+        this.questionText = questionText;
+        this.options = options;
+        this.answer = answer;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
     }
 
     public String getQuestionText() {

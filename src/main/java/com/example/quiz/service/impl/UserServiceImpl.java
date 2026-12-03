@@ -22,6 +22,29 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private UserMapper userMapper;
 
+    private static final String SALT = "com.quiz";
+    private static final Pattern USERNAME_PATTERN = Pattern.compile("^[a-zA-Z0-9]+$");
+
+    private String encryptPassword(String rawPassword) {
+        return DigestUtils.md5DigestAsHex((SALT + rawPassword).getBytes());
+    }
+
+    private Result validateUsername(String username, Long excludeId) {
+        if (StringUtils.isBlank(username)) {
+            return Result.error("用户名不能为空");
+        }
+        if (!USERNAME_PATTERN.matcher(username).matches()) {
+            return Result.error("用户名包含特殊字符");
+        }
+        int userExist = excludeId == null
+                ? userMapper.existsByName(username)
+                : userMapper.existsByNameExcludeId(username, excludeId);
+        if (userExist > 0) {
+            return Result.error("用户名已存在");
+        }
+        return null;
+    }
+
     public Result saveUser(String username, String password, String checkpassword) {
         // 1.判空
         if (StringUtils.isAnyBlank(username, password, checkpassword)) {
@@ -31,28 +54,16 @@ public class UserServiceImpl implements UserService {
         if (!password.equals(checkpassword)) {
             return Result.error("两次输入的密码不一致");
         }
-        // 3.用户名正则：只能字母数字
-        String regex = "^[a-zA-Z0-9]+$";
-        Pattern pattern = Pattern.compile(regex);
-        Matcher matcher = pattern.matcher(username);
-        if (!matcher.matches()) {
-            return Result.error("用户名包含特殊字符");
+        // 3.用户名正则与查重
+        Result nameError = validateUsername(username, null);
+        if (nameError != null) {
+            return nameError;
         }
 
-        // 查询数据库，确定是否已经存在用户名：count > 0 说明已存在
-        int userExist = userMapper.existsByName(username);
-        if (userExist > 0) {
-            return Result.error("用户名已存在");
-        }
-
-        // 4.MD5加盐加密
-        final String SALT = "com.quiz";
-        String encryptedPassword = DigestUtils.md5DigestAsHex((SALT + password).getBytes());
-
-        // 封装user对象
+        // 4.MD5加盐加密与封装
         User user = new User();
         user.setUserName(username);
-        user.setUserPassword(encryptedPassword);
+        user.setUserPassword(encryptPassword(password));
         user.setUserRole(0); //普通用户
         user.setIsDelete(0);
         Date now = new Date();
@@ -66,6 +77,40 @@ public class UserServiceImpl implements UserService {
         } else {
             return Result.error("注册用户失败");
         }
+    }
+
+    @Override
+    public Result updateUser(Long id, String username, String password, String checkpassword, Integer userRole) {
+        if (id == null) {
+            return Result.error("用户 id 不能为空");
+        }
+        Result nameError = validateUsername(username, id);
+        if (nameError != null) {
+            return nameError;
+        }
+
+        User user = new User();
+        user.setId(id);
+        user.setUserName(username);
+        if (StringUtils.isNotBlank(password) || StringUtils.isNotBlank(checkpassword)) {
+            if (StringUtils.isAnyBlank(password, checkpassword)) {
+                return Result.error("请完整填写新密码和确认密码");
+            }
+            if (!password.equals(checkpassword)) {
+                return Result.error("两次输入的密码不一致");
+            }
+            user.setUserPassword(encryptPassword(password));
+        }
+        if (userRole != null) {
+            user.setUserRole(userRole);
+        }
+        user.setUpdateTime(new Date());
+
+        int result = userMapper.updateUser(user);
+        if (result > 0) {
+            return Result.success("用户信息更新成功");
+        }
+        return Result.error("用户不存在或已被删除");
     }
 
     @Override
@@ -99,6 +144,9 @@ public class UserServiceImpl implements UserService {
         //获取分页查询结果列表；
         Integer start = (page-1)*pageSize;
         List<User> userList=userMapper.page(start, pageSize);
+        for (User user : userList) {
+            user.setUserPassword("*******");
+        }
         //封装PageBean对象；
         PageBean pageBean = new PageBean();
         pageBean.setTotal(total);

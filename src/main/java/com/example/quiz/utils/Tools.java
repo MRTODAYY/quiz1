@@ -58,6 +58,7 @@ public class Tools {
             }
 
             QSBeanOutManage bean = new QSBeanOutManage();
+            bean.setId(question.getId());
             bean.setQuestionText(question.getQuestionText());
 
             // 构建选项列表（固定 4 个）

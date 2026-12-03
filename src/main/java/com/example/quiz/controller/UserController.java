@@ -1,11 +1,16 @@
 package com.example.quiz.controller;
 
 import com.example.quiz.model.user.PageBean;
+import com.example.quiz.model.user.RegisterRequest;
+import com.example.quiz.model.user.UpdateUserRequest;
 import com.example.quiz.model.Result;
 import com.example.quiz.model.user.User;
 import com.example.quiz.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,10 +23,26 @@ public class UserController {
     @Autowired
     private UserService userService;
 
+    @PostMapping(value = "/register", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public Result addUserJson(@RequestBody RegisterRequest request){
+        return userService.saveUser(request.getUsername(), request.getPassword(), request.getCheckpassword());
+    }
+
     @RequestMapping("/register")
     public Result addUser(String username, String password, String checkpassword){
         Result result = userService.saveUser(username, password, checkpassword);
         return result;
+    }
+
+    @PostMapping(value = "/updateUser", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public Result updateUser(@RequestBody UpdateUserRequest request) {
+        return userService.updateUser(
+                request.getId(),
+                request.getUsername(),
+                request.getPassword(),
+                request.getCheckpassword(),
+                request.getUserRole()
+        );
     }
     @GetMapping("/deleteById")
     public Result deleteUserById(Long id) {

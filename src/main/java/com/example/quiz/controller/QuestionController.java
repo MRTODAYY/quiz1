@@ -9,6 +9,7 @@ import com.example.quiz.service.QuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,12 +22,31 @@ public class QuestionController {
     private QuestionService questionService;
 
     @PostMapping("/addQuestion")
-    public Result addQuestion(QSBean question) {
-        int result = questionService.insertQuestion(question);
-        if (result > 0) {
-            return Result.success("插入新问题成功");
-        } else {
+    public Result addQuestion(@RequestBody QSBean question) {
+        try {
+            int result = questionService.insertQuestion(question);
+            if (result > 0) {
+                return Result.success("插入新问题成功");
+            }
             return Result.error("插入失败");
+        } catch (IllegalArgumentException e) {
+            return Result.error("答案只能为 a、b、c 或 d");
+        }
+    }
+
+    @PostMapping("/updateQuestion")
+    public Result updateQuestion(@RequestBody QSBean question) {
+        if (question.getId() == null) {
+            return Result.error("题目 id 不能为空");
+        }
+        try {
+            boolean success = questionService.updateQuestion(question);
+            if (success) {
+                return Result.success("题目更新成功");
+            }
+            return Result.error("题目不存在或已被删除");
+        } catch (IllegalArgumentException e) {
+            return Result.error("答案只能为 a、b、c 或 d");
         }
     }
     @GetMapping("/delQuestion")

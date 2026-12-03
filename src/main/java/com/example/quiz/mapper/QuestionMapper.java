@@ -34,6 +34,16 @@ public interface QuestionMapper {
     @Select("SELECT * FROM `questions` WHERE questionText LIKE CONCAT('%', #{keyword}, '%') AND isDelete = 0")
     public List<Question> findByName(@Param("keyword") String keyword);
 
+    //更新题目（管理端）
+    @Update("UPDATE questions SET questiontext = #{questionText}, " +
+            "answer1text = #{answer1Text}, answer1correct = #{answer1Correct}, " +
+            "answer2text = #{answer2Text}, answer2correct = #{answer2Correct}, " +
+            "answer3text = #{answer3Text}, answer3correct = #{answer3Correct}, " +
+            "answer4text = #{answer4Text}, answer4correct = #{answer4Correct}, " +
+            "updateTime = #{updateTime} " +
+            "WHERE id = #{id} AND isDelete = 0")
+    int updateQuestion(Question question);
+
 }
 
 
