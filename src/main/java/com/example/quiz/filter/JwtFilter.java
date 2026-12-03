@@ -42,21 +42,27 @@ public class JwtFilter implements Filter {
 
         String token = request.getHeader("token");
         if (!StringUtils.hasLength(token)) {
-            writeUnauthorized(response);
+            writeUnauthorized(request, response);
             return;
         }
 
         try {
             JwtUtil.parseTokenReturnClaims(token);
         } catch (Exception e) {
-            writeUnauthorized(response);
+            writeUnauthorized(request, response);
             return;
         }
 
         chain.doFilter(request, response);
     }
 
-    private void writeUnauthorized(HttpServletResponse response) throws IOException {
+    private void writeUnauthorized(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        // 拦截器提前返回 401 时补全跨域响应头，确保前端 Axios 能读到 401 并跳转登录页
+        String origin = request.getHeader("Origin");
+        if ("http://localhost:8081".equals(origin)) {
+            response.setHeader("Access-Control-Allow-Origin", origin);
+            response.setHeader("Access-Control-Allow-Credentials", "true");
+        }
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
         response.setContentType("application/json;charset=UTF-8");
         String noLogin = JSONObject.toJSONString(Result.error("NOT_LOGIN"));
