@@ -1,6 +1,7 @@
 package com.example.quiz.service.impl;
 
 import com.example.quiz.mapper.UserMapper;
+import com.example.quiz.model.PageBean;
 import com.example.quiz.model.Result;
 import com.example.quiz.model.User;
 import com.example.quiz.service.UserService;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
 import java.util.Date;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -76,6 +78,41 @@ public class UserServiceImpl implements UserService {
     public boolean deleteUserByName(String username) {
         int result = userMapper.deleteByUsername(username);
         return result > 0;
+    }
+
+    @Override
+    public boolean hardDeleteUserById(Long id) {
+        int result = userMapper.hardDeleteById(id);
+        return result > 0;
+    }
+
+    @Override
+    public boolean hardDeleteUserByName(String username) {
+        int result = userMapper.hardDeleteByUsername(username);
+        return result > 0;
+    }
+
+    @Override
+    public PageBean page(Integer page, Integer pageSize) {
+        //获取总的记录数；
+        Integer total=userMapper.count();
+        //获取分页查询结果列表；
+        Integer start = (page-1)*pageSize;
+        List<User> userList=userMapper.page(start, pageSize);
+        //封装PageBean对象；
+        PageBean pageBean = new PageBean();
+        pageBean.setTotal(total);
+        pageBean.setRow(userList);
+        return pageBean;
+    }
+
+    @Override
+    public List<User> findByName(String keyword) {
+        List<User> userList=userMapper.findByName(keyword);
+        for(User user:userList){
+            user.setUserPassword("*******");
+        }
+        return userList;
     }
 
 

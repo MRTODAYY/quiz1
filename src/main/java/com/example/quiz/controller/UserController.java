@@ -1,5 +1,6 @@
 package com.example.quiz.controller;
 
+import com.example.quiz.model.PageBean;
 import com.example.quiz.model.Result;
 import com.example.quiz.model.User;
 import com.example.quiz.mapper.UserMapper;
@@ -9,9 +10,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.DigestUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Date;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -44,6 +47,40 @@ public class UserController {
         return Result.error("用户不存在或已被删除");
     }
 
+    @GetMapping("/hardDeleteById")
+    public Result hardDeleteUserById(Long id) {
+        boolean success = userService.hardDeleteUserById(id);
+        if (success) {
+            return Result.success("用户已彻底删除");
+        }
+        return Result.error("用户不存在，删除失败");
+    }
+
+    @GetMapping("/hardDeleteByName")
+    public Result hardDeleteUserByName(String username) {
+        boolean success = userService.hardDeleteUserByName(username);
+        if (success) {
+            return Result.success("用户已彻底删除");
+        }
+        return Result.error("用户不存在，删除失败");
+    }
+    // 分页接口
+    @GetMapping("/users")
+    public Result getPage(
+            @RequestParam(defaultValue = "1") Integer page,
+            @RequestParam(defaultValue = "5") Integer pageSize
+    ){
+        PageBean pageBean = userService.page(page, pageSize);
+        return Result.success(pageBean);
+    }
+
+    // 模糊查询接口
+    @GetMapping("/findUser")
+    public Result getUser(String keyword){
+        List<User> users = userService.findByName(keyword);
+        return Result.success(users);
+    }
+
 }
 
 //    @Autowired
@@ -69,10 +106,10 @@ public class UserController {
 //        }
 //
 //        // ========== 新增：校验用户名是否已经存在 ==========
-////        User existUser = userMapper.selectByUserName(username);
-////        if (existUser != null) {
-////            return Result.error("该用户名已被注册");
-////        }
+//        User existUser = userMapper.selectByUserName(username);
+//        if (existUser != null) {
+//            return Result.error("该用户名已被注册");
+//        }
 //
 //        // 4.MD5加盐加密
 //        final String SALT = "com.quiz";
