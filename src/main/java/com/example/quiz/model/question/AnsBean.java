@@ -1,4 +1,4 @@
-package com.example.quiz.model.quesrion;
+package com.example.quiz.model.question;
 
 /**
  * 单个选项：文本 + 是否正确

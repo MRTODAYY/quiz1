@@ -1,8 +1,8 @@
 package com.example.quiz.service;
 
-import com.example.quiz.model.User.PageBean;
-import com.example.quiz.model.quesrion.Result;
-import com.example.quiz.model.User.User;
+import com.example.quiz.model.user.PageBean;
+import com.example.quiz.model.Result;
+import com.example.quiz.model.user.User;
 
 import java.util.List;
 

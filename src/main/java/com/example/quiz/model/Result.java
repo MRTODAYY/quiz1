@@ -1,4 +1,4 @@
-package com.example.quiz.model.quesrion;
+package com.example.quiz.model;
 
 public class Result {
     private Integer code;

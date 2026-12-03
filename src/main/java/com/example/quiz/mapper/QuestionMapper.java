@@ -1,6 +1,6 @@
 package com.example.quiz.mapper;
 
-import com.example.quiz.model.quesrion.Question;
+import com.example.quiz.model.question.Question;
 import org.apache.ibatis.annotations.*;
 
 import java.util.List;

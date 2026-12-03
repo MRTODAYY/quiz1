@@ -1,4 +1,4 @@
-package com.example.quiz.model.quesrion;
+package com.example.quiz.model.user;
 
 public class SimpleUser {
     private String name;

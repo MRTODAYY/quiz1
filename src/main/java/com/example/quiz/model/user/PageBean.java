@@ -1,4 +1,4 @@
-package com.example.quiz.model.User;
+package com.example.quiz.model.user;
 
 import java.util.List;
 

@@ -2,8 +2,8 @@ package com.example.quiz;
 
 import com.example.quiz.mapper.QuestionMapper;
 import com.example.quiz.mapper.UserMapper;
-import com.example.quiz.model.quesrion.Question;
-import com.example.quiz.model.User.User;
+import com.example.quiz.model.question.Question;
+import com.example.quiz.model.user.User;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
