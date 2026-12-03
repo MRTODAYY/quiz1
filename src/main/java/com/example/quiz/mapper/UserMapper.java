@@ -4,6 +4,7 @@ import com.example.quiz.model.User;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
@@ -16,6 +17,13 @@ public interface UserMapper {
      */
     @Select("select * from user")
     List<User> list();
+
+    /**
+     * 按用户名统计：存在返回 1，不存在返回 0
+     * 注意：列名是 userName，PPT 里的 useName 是错字，会报 Unknown column 'useName'
+     */
+    @Select("SELECT COUNT(*) FROM `user` WHERE userName = #{username} AND isDelete = 0")
+    int existsByName(@Param("username") String username);
 
     /**
      * 新增用户
