@@ -65,6 +65,9 @@ public interface UserMapper {
             "WHERE id = #{id} AND isDelete = 0" +
             "</script>")
     int updateUser(User user);
+
+    @Select("SELECT * FROM user WHERE userName = #{username} AND userPassword = #{password} AND isDelete = 0")
+    User getByNameAndPassword(@Param("username") String username, @Param("password") String password);
 }
 
 

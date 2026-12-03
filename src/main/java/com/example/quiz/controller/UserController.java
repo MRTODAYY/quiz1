@@ -1,11 +1,16 @@
 package com.example.quiz.controller;
 
+import com.example.quiz.model.user.LoginRequest;
 import com.example.quiz.model.user.PageBean;
 import com.example.quiz.model.user.RegisterRequest;
 import com.example.quiz.model.user.UpdateUserRequest;
 import com.example.quiz.model.Result;
 import com.example.quiz.model.user.User;
 import com.example.quiz.service.UserService;
+import com.example.quiz.utils.JwtUtil;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +27,27 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @PostMapping("/login")
+    public Result login(@RequestBody LoginRequest loginRequest) {
+        String username = loginRequest.getUsername();
+        String password = loginRequest.getPassword();
+        if (StringUtils.isAnyBlank(username, password)) {
+            return Result.error("用户名或密码不能为空");
+        }
+        User userResult = userService.login(username.trim(), password);
+        if (userResult != null) {
+            Claims claims = Jwts.claims();
+            claims.put("id", userResult.getId());
+            claims.put("username", userResult.getUserName());
+
+            String token = JwtUtil.generateTokenWithClaims(claims);
+            Result result = Result.success("用户登录成功");
+            result.setData(token);
+            return result;
+        }
+        return Result.error("用户名或密码错误");
+    }
 
     @PostMapping(value = "/register", consumes = MediaType.APPLICATION_JSON_VALUE)
     public Result addUserJson(@RequestBody RegisterRequest request){

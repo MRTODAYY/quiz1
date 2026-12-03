@@ -163,6 +163,11 @@ public class UserServiceImpl implements UserService {
         return userList;
     }
 
+    @Override
+    public User login(String username, String password) {
+        String encryptedPassword = encryptPassword(password);
+        return userMapper.getByNameAndPassword(username, encryptedPassword);
+    }
 
 }
 

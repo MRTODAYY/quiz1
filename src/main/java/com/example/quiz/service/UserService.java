@@ -31,4 +31,7 @@ public interface UserService {
     //根据用户名关键字，查询用户
     List<User> findByName(String keyword);
 
+    //用户登录
+    User login(String username, String password);
+
 }
