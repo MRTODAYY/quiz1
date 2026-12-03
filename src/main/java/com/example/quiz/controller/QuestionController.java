@@ -2,11 +2,14 @@ package com.example.quiz.controller;
 
 import com.example.quiz.model.QSBean;
 import com.example.quiz.model.QSBeanOut;
+import com.example.quiz.model.QSBeanOutManage;
+import com.example.quiz.model.QSBeanPage;
 import com.example.quiz.model.Result;
 import com.example.quiz.service.QuestionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -39,6 +42,21 @@ public class QuestionController {
     @GetMapping("/getQuestion")
     public Result getQuestion() {
         List<QSBeanOut> qsBeanOut = questionService.getQuestions();
+        return Result.success(qsBeanOut);
+    }
+
+    // 管理端：分页查询（含正确答案）
+    @GetMapping("/questions")
+    public Result getPage(@RequestParam(defaultValue = "1") Integer page,
+                          @RequestParam(defaultValue = "5") Integer pageSize) {
+        QSBeanPage qsBeanPage = questionService.page(page, pageSize);
+        return Result.success(qsBeanPage);
+    }
+
+    // 管理端：按题干关键词模糊查询（含正确答案）
+    @GetMapping("/findQuestion")
+    public Result findQuestion(String keyword) {
+        List<QSBeanOutManage> qsBeanOut = questionService.findByName(keyword);
         return Result.success(qsBeanOut);
     }
 

@@ -2,6 +2,8 @@ package com.example.quiz.service;
 
 import com.example.quiz.model.QSBean;
 import com.example.quiz.model.QSBeanOut;
+import com.example.quiz.model.QSBeanOutManage;
+import com.example.quiz.model.QSBeanPage;
 
 import java.util.List;
 
@@ -17,10 +19,9 @@ public interface QuestionService {
     //获取5个新问题（给考生端，选项收成 list）
     List<QSBeanOut> getQuestions();
 
-    // ===== 以下 2 个方法等建好 QSBeanOutManage / QSBeanPage 三个类再放开 =====
-    // //分页
-    // QSBeanPage page(Integer page, Integer pageSize);
-    //
-    // //通过关键词找题目列表
-    // List<QSBeanOutManage> findByName(String keyword);
+    //分页（给管理端，含正确答案）
+    QSBeanPage page(Integer page, Integer pageSize);
+
+    //通过关键词找题目列表（管理端，含正确答案）
+    List<QSBeanOutManage> findByName(String keyword);
 }

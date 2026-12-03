@@ -22,6 +22,18 @@ public interface QuestionMapper {
     @Select("SELECT * FROM `questions` WHERE isDelete = 0 ORDER BY RAND() LIMIT 5")
     public List<Question> getQuestions();
 
+    //未删除题目总数（管理端分页用）
+    @Select("SELECT COUNT(*) FROM `questions` WHERE isDelete = 0")
+    public int count();
+
+    //分页查询（管理端）
+    @Select("SELECT * FROM `questions` WHERE isDelete = 0 LIMIT #{start}, #{pageSize}")
+    public List<Question> page(@Param("start") Integer start, @Param("pageSize") Integer pageSize);
+
+    //按题干关键词模糊查询（管理端）
+    @Select("SELECT * FROM `questions` WHERE questionText LIKE CONCAT('%', #{keyword}, '%') AND isDelete = 0")
+    public List<Question> findByName(@Param("keyword") String keyword);
+
 }
 
 

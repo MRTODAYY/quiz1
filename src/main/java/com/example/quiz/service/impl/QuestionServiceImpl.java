@@ -3,6 +3,8 @@ package com.example.quiz.service.impl;
 import com.example.quiz.mapper.QuestionMapper;
 import com.example.quiz.model.QSBean;
 import com.example.quiz.model.QSBeanOut;
+import com.example.quiz.model.QSBeanOutManage;
+import com.example.quiz.model.QSBeanPage;
 import com.example.quiz.model.Question;
 import com.example.quiz.service.QuestionService;
 import com.example.quiz.utils.Tools;
@@ -69,5 +71,39 @@ public class QuestionServiceImpl implements QuestionService {
     public List<QSBeanOut> getQuestions() {
         List<Question> questionList = questionMapper.getQuestions();
         return Tools.convertToQSBeanList(questionList);
+    }
+
+    /**
+     * 管理端分页：总数 + 当前页题目（含正确答案）
+     * 注意教程里写的是 QSBeanOutManage qsBeanOutManage = Tools.convertToQSBeanManageList(...)
+     * 那个类型是错的，convertToQSBeanManageList 返回的是 List<QSBeanOutManage>
+     */
+    @Override
+    public QSBeanPage page(Integer page, Integer pageSize) {
+        // 总记录数
+        Integer total = questionMapper.count();
+
+        // 分页查询结果
+        Integer start = (page - 1) * pageSize;
+        List<Question> questionList = questionMapper.page(start, pageSize);
+
+        // Question → QSBeanOutManage
+        List<QSBeanOutManage> qsBeanList = Tools.convertToQSBeanManageList(questionList);
+
+        // 封装成 QSBeanPage
+        QSBeanPage qsBeanPage = new QSBeanPage();
+        qsBeanPage.setTotal(total);
+        qsBeanPage.setQsBeanList(qsBeanList);
+        return qsBeanPage;
+    }
+
+    /**
+     * 按题干关键词模糊查询，返回管理端结构（含正确答案）
+     * keyword 为空时 LIKE '%%' 会返回全部未删除题目
+     */
+    @Override
+    public List<QSBeanOutManage> findByName(String keyword) {
+        List<Question> questionList = questionMapper.findByName(keyword);
+        return Tools.convertToQSBeanManageList(questionList);
     }
 }
