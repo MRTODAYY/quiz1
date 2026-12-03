@@ -2,8 +2,10 @@ package com.example.quiz.service.impl;
 
 import com.example.quiz.mapper.QuestionMapper;
 import com.example.quiz.model.QSBean;
+import com.example.quiz.model.QSBeanOut;
 import com.example.quiz.model.Question;
 import com.example.quiz.service.QuestionService;
+import com.example.quiz.utils.Tools;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -57,5 +59,15 @@ public class QuestionServiceImpl implements QuestionService {
     public boolean delQuestion(Integer id) {
         int result = questionMapper.delQuestionById(id);
         return result > 0;
+    }
+
+    /**
+     * 取 5 道题给考生端
+     * mapper 返回的是 Question（数据库实体），这里转成 QSBeanOut（选项收成 list）
+     */
+    @Override
+    public List<QSBeanOut> getQuestions() {
+        List<Question> questionList = questionMapper.getQuestions();
+        return Tools.convertToQSBeanList(questionList);
     }
 }

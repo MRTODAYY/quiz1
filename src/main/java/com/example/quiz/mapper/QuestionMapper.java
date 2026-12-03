@@ -3,6 +3,8 @@ package com.example.quiz.mapper;
 import com.example.quiz.model.Question;
 import org.apache.ibatis.annotations.*;
 
+import java.util.List;
+
 @Mapper
 public interface QuestionMapper {
     @Insert("INSERT INTO questions (questiontext,answer1text," +
@@ -16,6 +18,10 @@ public interface QuestionMapper {
     @Update("UPDATE questions SET isDelete = 1 WHERE id = #{id} AND isDelete = 0")
     public int delQuestionById(@Param("id") Integer id);
 
-
+    //随机取 5 道未删除的题目（考生端每次答题抽题）
+    @Select("SELECT * FROM `questions` WHERE isDelete = 0 ORDER BY RAND() LIMIT 5")
+    public List<Question> getQuestions();
 
 }
+
+

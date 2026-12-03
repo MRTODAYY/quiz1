@@ -94,6 +94,13 @@ class QuizApplicationTests {
         System.out.println(result);
     }
 
+    @Test
+    public void testQuestionList(){
+        List<Question> qlist = questionMapper.getQuestions();
+        for (Question q : qlist) {
+            System.out.println(q);
+        }
+    }
 
 
 }
