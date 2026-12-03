@@ -87,6 +87,12 @@ class QuizApplicationTests {
         System.out.println(question.getId());
     }
 
+    @Test
+    public void testDeleteQuestionById(){
+        Integer id = 2;
+        int result = questionMapper.delQuestionById(id);
+        System.out.println(result);
+    }
 
 
 

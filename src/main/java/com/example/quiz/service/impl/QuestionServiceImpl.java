@@ -48,4 +48,14 @@ public class QuestionServiceImpl implements QuestionService {
 
         return questionMapper.insertQuestion(q);
     }
+
+    /**
+     * 逻辑删除：只把 isDelete 置 1，数据行保留
+     * result > 0 表示真的删掉了一条（否则是 id 不存在或已经删过）
+     */
+    @Override
+    public boolean delQuestion(Integer id) {
+        int result = questionMapper.delQuestionById(id);
+        return result > 0;
+    }
 }
