@@ -34,4 +34,25 @@ class QuizApplicationTests {
         // @Options 生效：数据库自增id自动回填到user对象
         System.out.println(user.getId());
     }
+    @Test
+    public void testExistsByName(){
+        String name = "toms";
+        int result = userMapper.existsByName(name);
+        System.out.println(result);
+    }
+
+    @Test
+    public void testDeleteUserById(){
+        Long id = 1L;
+        int result = userMapper.deleteUserById(id);
+        System.out.println(result);
+    }
+
+    @Test
+    public void testDeleteUserByUsername(){
+        String username = "toms";
+        int result = userMapper.deleteByUsername(username);
+        System.out.println(result);
+    }
+
 }

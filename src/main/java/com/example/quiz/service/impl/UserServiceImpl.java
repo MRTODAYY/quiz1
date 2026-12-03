@@ -65,4 +65,19 @@ public class UserServiceImpl implements UserService {
             return Result.error("注册用户失败");
         }
     }
+
+    @Override
+    public boolean deleteUserById(Long id) {
+        int result = userMapper.deleteUserById(id);
+        return result > 0;
+    }
+
+    @Override
+    public boolean deleteUserByName(String username) {
+        int result = userMapper.deleteByUsername(username);
+        return result > 0;
+    }
+
+
 }
+

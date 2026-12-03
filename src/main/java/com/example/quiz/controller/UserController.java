@@ -7,6 +7,7 @@ import com.example.quiz.service.UserService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.DigestUtils;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,6 +26,24 @@ public class UserController {
         Result result = userService.saveUser(username, password, checkpassword);
         return result;
     }
+    @GetMapping("/deleteById")
+    public Result deleteUserById(Long id) {
+        boolean success = userService.deleteUserById(id);
+        if (success) {
+            return Result.success("用户已删除");
+        }
+        return Result.error("用户不存在或已被删除");
+    }
+
+    @GetMapping("/deleteByName")
+    public Result deleteUser(String username) {
+        boolean success = userService.deleteUserByName(username);
+        if (success) {
+            return Result.success("用户已删除");
+        }
+        return Result.error("用户不存在或已被删除");
+    }
+
 }
 
 //    @Autowired

@@ -1,11 +1,7 @@
 package com.example.quiz.mapper;
 
 import com.example.quiz.model.User;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Options;
-import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -34,4 +30,12 @@ public interface UserMapper {
             "values(#{userName}, #{userPassword}, #{isDelete}, #{userRole}, #{createTime}, #{updateTime})")
     @Options(useGeneratedKeys = true, keyProperty = "id")
     int saveUser(User user);
+    //根据id删除用户；
+    @Update("UPDATE user SET isDelete = 1, updateTime = NOW() WHERE id = #{id} AND isDelete = 0")
+    public int deleteUserById(@Param("id") Long id);
+
+    //根据username删除用户；
+    @Update("UPDATE user SET isDelete = 1, updateTime = NOW() WHERE userName = #{username} AND isDelete = 0")
+    public int deleteByUsername(@Param("username") String username);
+
 }
